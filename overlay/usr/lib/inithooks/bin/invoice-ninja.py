@@ -181,6 +181,10 @@ def main():
 
     subprocess.run(['turnkey-artisan', 'optimize'],
                    capture_output=True, text=True, check=True)
+    # Queue workers are long-lived and otherwise keep the previous APP_URL.
+    # Ask them to exit after their current job so Supervisor reloads them.
+    subprocess.run(['turnkey-artisan', 'queue:restart'],
+                   capture_output=True, text=True, check=True)
     subprocess.run(['systemctl', 'restart', 'apache2'], check=True)
 
 

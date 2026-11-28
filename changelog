@@ -1,3 +1,10 @@
+turnkey-invoice-ninja-19.1 (1) turnkey; urgency=medium
+
+  * Reload invoice queue workers after setup or reconfiguration so invoice
+    emails use the selected server address.
+
+ -- Liraz Siri <liraz@liraz.org>  Sat, 28 Nov 2026 11:55:00 +0000
+
 turnkey-invoice-ninja-19.0.3 (1) turnkey; urgency=medium
 
   * Highlights:
